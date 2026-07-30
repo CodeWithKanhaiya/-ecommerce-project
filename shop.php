@@ -1,4 +1,6 @@
-<?php include 'layout/header.php' ?>
+<?php 
+
+include 'layout/header.php' ?>
 <div class="shop-section">
     <div class="container">
         <div class="row ">
@@ -24,6 +26,10 @@
                 <span id="brandname" class="brand"><?=$row['brand']?></span>
                 <h3 class="material-title"><?=$row['productname']?></h3>
                 <strong class="material-price"><?= 'INR '.number_format($row['price'],2)?></strong>
+                 <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="post">
+                    <input type="hidden" value="<?php echo $row['pid']; ?>" name="productid">
+                    <button class="btn btn-primary" type="submit">Add to cart</button>
+                    </form>
                 <small class="d-block text-center"><?=$row['description']?></small>
             </div>
             <?php

@@ -2,7 +2,6 @@
 include 'dashboard.php';
 include '../dbconnect/config.php';
 
-
 if(isset($_POST['update'])){
     $id = $_POST['id'];
     $firstname=$_POST['first_name'];

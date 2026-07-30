@@ -7,7 +7,7 @@
         <div class="row">
             <div class="col-lg-2"></div>
             <div class="col-lg-10">
-                <h3 class="text-center pt-3">User List</h3>
+                <h3 class="text-center pt-3">Users List</h3>
                 <table class="table" border="1">
                     <thead>
                         <tr>
@@ -15,8 +15,10 @@
                             <th scope="col">First Name</th>
                             <th scope="col">Last Name</th>
                             <th scope="col">Email</th>
+                            <th scope="col">Password</th>
                             <th scope="col">Phone No.</th>
                             <th scope="col">Role</th>
+                            
                             <th scope="col">Timestamp</th>
                             <th scope="col">Action</th>
                         </tr>
@@ -33,6 +35,7 @@
                             <td><?=$row['firstname']?></td>
                             <td><?=$row['lastname']?></td>
                             <td><?=$row['email']?></td>
+                            <td><?=$row['password']?></td>
                             <td><?=$row['phone']?></td>
                             <td><?=$row['role']?></td>
                             <td><?=$row['timestamp']?></td>

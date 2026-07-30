@@ -30,7 +30,7 @@
                             <td><?=$row['categoryname']?></td>
                             <td><?=$row['created_at']?></td>
                             <td><a href="<?php echo "categoryupdate.php?id=$row[id]"; ?>" class="mx-2"><i class="fa-solid fa-pen"></i></a>
-                            <a href="<?php echo "categorydelete.php?id=$row [id]"; ?>" class="mx-2"><i class="fa-regular fa-trash-can"></i></a></td>
+                            <a href="<?php echo "categorydelete.php?id=$row[id]"; ?>" class="mx-2"><i class="fa-regular fa-trash-can"></i></a></td>
                         </tr>
                         <?php  
                             }

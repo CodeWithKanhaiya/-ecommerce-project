@@ -84,7 +84,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                     </div>
                 </div>
                 <form class="row g-3 mt-4" action="<?php $_SERVER['PHP_SELF']; ?>" method="post">
-                    <div class="col-lg- col-md-6 col-sm-12">
+                    <div class="col-lg-6 col-md-6 col-sm-12">
                         <label for="fname">First name</label>
                         <input type="text" class="form-control new-field" id="fname" name="fname">
                         <small style="color:red;"><? echo $fnameerr?></small>

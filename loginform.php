@@ -25,6 +25,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                 $_SESSION['id']=$data['id'];
                 if($data['role']=='admin'){
                     header('Location:admin/dashboard.php');
+                    
                 }
                 else{
                     header('Location:dashboard.php');

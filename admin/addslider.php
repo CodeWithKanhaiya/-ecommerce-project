@@ -22,7 +22,7 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
             $content = $_POST['content'];
             $title = $_POST['title'];
             $button = $_POST['button'];
-            $query = "INSERT INTO slider(sliderName,image,content,title,button) VALUES('$slidername','$imagename','$content','$title','$button')";
+            $query = "INSERT INTO slider(slidername,image,content,title,button) VALUES('$slidername','$imagename','$content','$title','$button')";
             $result = mysqli_query($con,$query);
             if($result){
                 echo "<script>

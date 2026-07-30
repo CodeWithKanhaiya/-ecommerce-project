@@ -3,23 +3,20 @@ include 'layout/header.php';
 include 'dashboard.php';
 include '../dbconnect/config.php';
 //update or set//
+
+
 $slidernameerr=$imageerr=$contenterr=$titleerr=$buttonerr=$descriptionerr='';
 if($_SERVER['REQUEST_METHOD']=='POST'){
     if(isset($_POST['updateslider'])){
         $id=$_POST['s_id'];
-        print_r($id);
-             if($_FILES['image']['name'] != ''){
-             $imagename=$_FILES['image']['name'];
-                $tmpname=$_FILES['image']['tmp_name'];
-                move_uploaded_file($tmpname,'productimage/'.$imagename);
-             }else{
-                $imagename=$_POST['oldimage'];
-             }
+        if($_FILES['image']['name'] != ''){
+            $imagename=$_FILES['image']['name'];
+            $tmpname=$_FILES['image']['tmp_name'];
+            move_uploaded_file($tmpname,'productimage/'.$imagename);
+        }
     
         if(empty($_POST['slidername']) || $_POST['slidername']==''){
             $slidernameerr="*Please Enter your slider name";
-        }else if((empty($_FILES['image']['name']) || $_FILES['image']['name']=='')){
-            $imageerr="*Please Enter your slider image";
         }else if(empty($_POST['content']) || $_POST['content']==''){
             $contenterr="*Please Enter your content";
         }else if(empty($_POST['title']) || $_POST['title']==''){
@@ -31,8 +28,11 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
             $content = $_POST['content'];
             $title = $_POST['title'];
             $button = $_POST['button'];
-            // $created_at = $_POST['created_at'];
-            $query="UPDATE  slider SET sliderName='$slidername',content='$content',title='$title',image='$imagename',button='$button' WHERE s_id=$id";
+            $query="UPDATE  slider SET sliderName='$slidername',content='$content',title='$title',";
+            if($_FILES['image']['name'] != ''){
+                $query.="image='$imagename',";
+            }
+            $query.="button='$button' WHERE s_id=$id";
             $result=mysqli_query($con,$query);
             if($result){
                 echo "<script>
@@ -53,6 +53,18 @@ if(isset($_GET['id'])){
     if(mysqli_num_rows($result)){
         $row=mysqli_fetch_assoc($result);
 ?>
+
+
+
+
+
+
+
+
+
+
+
+
 <div class="addproduct">
     <div class="container">
         <div class="row">

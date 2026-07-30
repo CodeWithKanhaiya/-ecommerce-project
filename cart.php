@@ -1,4 +1,5 @@
-<?php include 'layout/header.php' ?>
+<?php 
+include 'layout/header.php' ?>
 <div class="hero-cart">
     <div class="container">
         <div class="row">
@@ -15,41 +16,48 @@
                         <tr>
                             <th class="product-imagae">Image</th>
                             <th class="product-imagae">Product</th>
+                            <th class="product-imagae">Brand</th>
                             <th class="product-imagae">Price</th>
+
                             <th class="product-imagae">Quantity</th>
                             <th class="product-imagae">Total</th>
                             <th class="product-imagae">Remove</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="product-imagae">
-                                <img src="images/product-1.png" alt="">
-                            </td>
-                            <td>
-                                <h5>Product 1</h5>
-                            </td>
-                            <td>$49.00</td>
-                            <td>-1+</td>
-                            <td>$49.00</td>
-                            <td>
+                     <?php
+                        // लाइन नंबर 26 पर इस तरह से कोड को बदलें:
+                        if (isset($_SESSION['product']) && is_array($_SESSION['product'])) {
+                            
+                           
+                            foreach ($_SESSION['product'] as $key => $value) {
+                                ?>
+                            <tr>
+                                <td class="product-image">
+                                <img src="admin/productimage/<?=$value['image']?>" alt="">
+                                </td>
+                                <td>
+                                    <h5><?=$value['productname']?></h5></td>
+                                    <td><?= $value['brand']?></td>
+                                    <td><?= $value['price']?></td>
+                                    <td>-1</td>
+                                   
+                                    <td>
                                 <a href="#" class="btn btn-black">X</a>
                             </td>
                         </tr>
-                        <tr>
-                            <td class="product-imagae">
-                                <img src="images/product-1.png" alt="">
-                            </td>
-                            <td>
-                                <h5>Product 2</h5>
-                            </td>
-                            <td>$49.00</td>
-                            <td>-1+</td>
-                            <td>$49.00</td>
-                            <td>
-                                <a href="#" class="btn btn-black">X</a>
-                            </td>
-                        </tr>
+                        <?php
+                            }
+
+                        } else {
+                            echo "<p class='alert alert-warning'>आपका कार्ट खाली है! (Your cart is empty)</p>";
+                        }
+                        ?>
+
+
+                        
+        
+                            
                     </tbody>
                 </table>
             </div>
@@ -93,7 +101,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <button class="btn btn-dark rounded-pill px-4 py-2 my-4">Proceed To Checkout</button>
+                                <button class="btn btn-dark rounded-pill px-4 py-2 my-4"> <a href="checkout.php">Proceed To Checkout</a></button>
                             </div>
                         </div>
                     </div>
